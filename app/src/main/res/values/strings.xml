@@ -5,4 +5,8 @@
     <string name="title_activity_forgot_password">ForgotPasswordActivity</string>
     <string name="title_activity_dashboard">DashboardActivity</string>
     <string name="title_activity_splash">SplashActivity</string>
+    <string name="title_activity_notes">NotesActivity</string>
+    <string name="title_activity_add_edit_note">AddEditNoteActivity</string>
+    <string name="title_activity_tasks">TasksActivity</string>
+    <string name="title_activity_add_edit_task">AddEditTaskActivity</string>
 </resources>

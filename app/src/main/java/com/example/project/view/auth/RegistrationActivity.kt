@@ -1,4 +1,4 @@
-package com.example.project.view
+package com.example.project.view.auth
 
 import android.app.Activity
 import android.app.DatePickerDialog
