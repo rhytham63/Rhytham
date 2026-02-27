@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -79,6 +80,7 @@ fun ForgotPasswordBody() {
                             color = Color.White.copy(alpha = 0.2f),
                             shape = RoundedCornerShape(12.dp)
                         )
+                        .testTag("BackButton")               // ← testTag added
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.baseline_arrow_back_24),
@@ -136,7 +138,7 @@ fun ForgotPasswordBody() {
                         .padding(horizontal = 24.dp, vertical = 40.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Email Field
+                    // ── Email Field ───────────────────────────────────────────
                     OutlinedTextField(
                         value = email,
                         onValueChange = { email = it },
@@ -170,13 +172,15 @@ fun ForgotPasswordBody() {
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("EmailField"),          // ← testTag added
                         enabled = !isLoading
                     )
 
                     Spacer(modifier = Modifier.height(30.dp))
 
-                    // Submit Button
+                    // ── Submit Button ─────────────────────────────────────────
                     Button(
                         onClick = {
                             if (email.isNotEmpty()) {
@@ -194,7 +198,8 @@ fun ForgotPasswordBody() {
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .height(56.dp)
+                            .testTag("SubmitButton"),        // ← testTag added
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF00B4DB)
                         ),
@@ -219,7 +224,7 @@ fun ForgotPasswordBody() {
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // Back to Sign In Link
+                    // ── Back to Sign In Link ──────────────────────────────────
                     Row(
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
@@ -234,9 +239,11 @@ fun ForgotPasswordBody() {
                             color = Color(0xFF00B4DB),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.clickable {
-                                activity.finish()
-                            }
+                            modifier = Modifier
+                                .testTag("SignIn")           // ← testTag added
+                                .clickable {
+                                    activity.finish()
+                                }
                         )
                     }
                 }

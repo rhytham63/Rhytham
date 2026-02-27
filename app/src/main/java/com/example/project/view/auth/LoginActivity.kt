@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -106,7 +107,7 @@ fun LoginBody() {
                         .padding(horizontal = 24.dp, vertical = 40.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Email Field
+                    // ── Email Field ───────────────────────────────────────────
                     OutlinedTextField(
                         value = email,
                         onValueChange = { email = it },
@@ -140,12 +141,14 @@ fun LoginBody() {
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("EmailField")           // ← testTag added
                     )
 
                     Spacer(modifier = Modifier.height(20.dp))
 
-                    // Password Field
+                    // ── Password Field ────────────────────────────────────────
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
@@ -186,18 +189,21 @@ fun LoginBody() {
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("PasswordField")        // ← testTag added
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // Forgot Password
+                    // ── Forgot Password ───────────────────────────────────────
                     Text(
                         text = "Forgot password?",
                         color = Color(0xFF00B4DB),
                         fontSize = 14.sp,
                         modifier = Modifier
                             .align(Alignment.End)
+                            .testTag("ForgotPassword")       // ← testTag added
                             .clickable {
                                 val intent = Intent(context, ForgotPasswordActivity::class.java)
                                 context.startActivity(intent)
@@ -206,7 +212,7 @@ fun LoginBody() {
 
                     Spacer(modifier = Modifier.height(30.dp))
 
-                    // Sign In Button
+                    // ── Sign In Button ────────────────────────────────────────
                     Button(
                         onClick = {
                             if (email.isNotEmpty() && password.isNotEmpty()) {
@@ -226,7 +232,8 @@ fun LoginBody() {
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .height(56.dp)
+                            .testTag("SignInButton"),        // ← testTag added
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF00B4DB)
                         ),
@@ -242,7 +249,7 @@ fun LoginBody() {
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // Sign Up Link
+                    // ── Sign Up Link ──────────────────────────────────────────
                     Row(
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
@@ -257,10 +264,12 @@ fun LoginBody() {
                             color = Color(0xFF00B4DB),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.clickable {
-                                val intent = Intent(context, RegistrationActivity::class.java)
-                                context.startActivity(intent)
-                            }
+                            modifier = Modifier
+                                .testTag("Register")         // ← testTag added
+                                .clickable {
+                                    val intent = Intent(context, RegistrationActivity::class.java)
+                                    context.startActivity(intent)
+                                }
                         )
                     }
                 }

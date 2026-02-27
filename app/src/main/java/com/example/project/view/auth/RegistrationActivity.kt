@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -127,7 +128,7 @@ fun RegisterBody() {
                         .padding(horizontal = 24.dp, vertical = 40.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // First Name Field
+                    // ── First Name Field ──────────────────────────────────────
                     OutlinedTextField(
                         value = firstName,
                         onValueChange = { firstName = it },
@@ -152,12 +153,14 @@ fun RegisterBody() {
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("FirstNameField")       // ← testTag added
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Last Name Field
+                    // ── Last Name Field ───────────────────────────────────────
                     OutlinedTextField(
                         value = lastName,
                         onValueChange = { lastName = it },
@@ -182,12 +185,14 @@ fun RegisterBody() {
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("LastNameField")        // ← testTag added
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Gender Field
+                    // ── Gender Field ──────────────────────────────────────────
                     OutlinedTextField(
                         value = gender,
                         onValueChange = { gender = it },
@@ -212,12 +217,14 @@ fun RegisterBody() {
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("GenderField")          // ← testTag added
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Email Field
+                    // ── Email Field ───────────────────────────────────────────
                     OutlinedTextField(
                         value = email,
                         onValueChange = { email = it },
@@ -242,12 +249,14 @@ fun RegisterBody() {
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("EmailField")           // ← testTag added
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Date of Birth Field
+                    // ── Date of Birth Field ───────────────────────────────────
                     OutlinedTextField(
                         value = selectedDate,
                         onValueChange = { },
@@ -273,17 +282,17 @@ fun RegisterBody() {
                             unfocusedBorderColor = Color.Transparent,
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
-
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
+                            .testTag("DobField")             // ← testTag added
                             .clickable { datePicker.show() },
                         enabled = false
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Password Field
+                    // ── Password Field ────────────────────────────────────────
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
@@ -324,12 +333,14 @@ fun RegisterBody() {
                             focusedBorderColor = Color(0xFF00B4DB)
                         ),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("PasswordField")        // ← testTag added
                     )
 
                     Spacer(modifier = Modifier.height(30.dp))
 
-                    // Sign Up Button
+                    // ── Sign Up Button ────────────────────────────────────────
                     Button(
                         onClick = {
                             when {
@@ -365,7 +376,8 @@ fun RegisterBody() {
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .height(56.dp)
+                            .testTag("SignUpButton"),        // ← testTag added
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF00B4DB)
                         ),
@@ -381,7 +393,7 @@ fun RegisterBody() {
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // Sign In Link
+                    // ── Sign In Link ──────────────────────────────────────────
                     Row(
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
@@ -396,9 +408,11 @@ fun RegisterBody() {
                             color = Color(0xFF00B4DB),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.clickable {
-                                activity.finish()
-                            }
+                            modifier = Modifier
+                                .testTag("SignIn")           // ← testTag added
+                                .clickable {
+                                    activity.finish()
+                                }
                         )
                     }
                 }
@@ -407,7 +421,7 @@ fun RegisterBody() {
             Spacer(modifier = Modifier.height(40.dp))
         }
     }
-}
+}.
 
 @Preview(showBackground = true)
 @Composable
